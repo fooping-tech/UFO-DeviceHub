@@ -60,6 +60,8 @@ python3 tests/tools/gen_secrets.py                # config/secrets.h（システ
 `config/devices.h`, `hardware.h`, `secrets.h` は git 管理外（鍵を GitHub に載せないため）。
 **`devices.h` と `secrets.h` がないと、そのシステムのファームウェアはビルドエラーになる。**
 サンプルの MAC・鍵で書き込んだ機器は Hub と通信できず、ずっと offline になるので、ビルドの時点で止めている。
+
+commit や push をする PC では、最初に 1 回 `tools/security/setup.sh` を実行する。commit 前と push 前に秘密情報の検査（gitleaks と、`secrets.h` や `.env` などの禁止ファイル名）が動くようになる。`--no-verify` で回避しない。
 `hardware.h` はなくてもよい（サンプルのピン配置が使われる）。
 
 ### 別の PC でビルド・書込みするとき（必ずやること）
