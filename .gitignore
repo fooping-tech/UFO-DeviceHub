@@ -8,3 +8,6 @@ __pycache__/
 config/devices.h
 config/hardware.h
 config/secrets.h
+
+# pinned security scanners (tools/security/install_tools.sh)
+tools/.bin/
